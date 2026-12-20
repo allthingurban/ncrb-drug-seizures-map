@@ -2151,7 +2151,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 })();
 &lt;/script&gt;
 &lt;div id=&quot;ndps-state-map&quot;&gt;
-  &lt;h2&gt;Drug seizures across India&lt;/h2&gt;
+  &lt;h1&gt;Drug seizures across India&lt;/h1&gt;
+  &lt;div class=&quot;ndps-sections&quot;&gt;
+  &lt;section class=&quot;ndps-map-panel&quot; aria-labelledby=&quot;ndps-map-heading&quot;&gt;
+  &lt;h2 id=&quot;ndps-map-heading&quot;&gt;Seizures by state&lt;/h2&gt;
   &lt;div class=&quot;viz-controls&quot; aria-label=&quot;Map filters&quot;&gt;
     &lt;label class=&quot;form-label&quot;&gt;Year&lt;select class=&quot;form-select&quot; data-pick=&quot;year&quot;&gt;&lt;/select&gt;&lt;/label&gt;
     &lt;label class=&quot;form-label&quot;&gt;Drug or category&lt;select class=&quot;form-select&quot; data-pick=&quot;drug&quot;&gt;&lt;/select&gt;&lt;/label&gt;
@@ -2181,6 +2184,33 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/table&gt;
     &lt;/div&gt;
   &lt;/details&gt;
+  &lt;/section&gt;
+&lt;section class=&quot;ndps-trend-panel&quot; aria-labelledby=&quot;ndps-trend-title&quot;&gt;
+  &lt;h2 id=&quot;ndps-trend-title&quot;&gt;State seizure trends&lt;/h2&gt;
+  &lt;div class=&quot;viz-controls ndps-trend-controls&quot; aria-label=&quot;Trend filters&quot;&gt;
+    &lt;label class=&quot;form-label&quot;&gt;State or union territory&lt;select class=&quot;form-select&quot; data-pick=&quot;trend-state&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label class=&quot;form-label&quot;&gt;Drug or category&lt;select class=&quot;form-select&quot; data-pick=&quot;trend-drug&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label class=&quot;form-label&quot; data-trend-unit-label&gt;Unit&lt;select class=&quot;form-select&quot; data-pick=&quot;trend-unit&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ndps-trend-charts&quot;&gt;
+    &lt;section class=&quot;ndps-chart&quot;&gt;
+      &lt;h3 class=&quot;ndps-quantity-heading&quot;&gt;Quantity seized&lt;/h3&gt;
+      &lt;svg class=&quot;ndps-quantity-chart&quot; role=&quot;img&quot; aria-label=&quot;Annual seizure quantity&quot;&gt;&lt;/svg&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;ndps-chart&quot;&gt;
+      &lt;h3&gt;Share of all-India seizures&lt;/h3&gt;
+      &lt;svg class=&quot;ndps-share-chart&quot; role=&quot;img&quot; aria-label=&quot;Annual percentage share of all-India seizures&quot;&gt;&lt;/svg&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;table-responsive&quot;&gt;
+    &lt;table class=&quot;table table-sm ndps-trend-table tabular-nums&quot; aria-label=&quot;Yearly state quantities and shares&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Year&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end ndps-quantity-column&quot;&gt;Quantity&lt;/th&gt;&lt;th scope=&quot;col&quot; class=&quot;text-end&quot;&gt;Share of India&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;text-small ndps-trend-note&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/section&gt;
+  &lt;/div&gt;
   &lt;details class=&quot;text-small text-muted&quot;&gt;
     &lt;summary&gt;Sources and geography&lt;/summary&gt;
     &lt;p&gt;NCRB Crime in India, State/UT-wise Seizures under the NDPS Act, 2017–2024. Map labels and colors show each jurisdiction’s share of the all-India total. The map uses kilograms when available, followed by litres or counts. Hover over a state or label for the quantities. Two-letter labels identify states and union territories. Ladakh appears separately from 2020 in these tables.&lt;/p&gt;
@@ -2189,6 +2219,24 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/div&gt;
 &lt;style&gt;
 #ndps-state-map { --seizure: var(--viz-series-1, var(--blue, var(--primary))); color: var(--foreground); }
+#ndps-state-map { max-width:1240px; margin-inline:auto; }
+#ndps-state-map .ndps-sections { display:grid; grid-template-columns:minmax(0,1fr); gap:28px; margin-top:14px; }
+#ndps-state-map .ndps-map-panel, #ndps-state-map .ndps-trend-panel { min-width:0; }
+#ndps-state-map .ndps-trend-panel { padding-top:16px; border-top:1px solid var(--border); }
+#ndps-state-map .ndps-trend-controls { margin-block:6px 12px; }
+#ndps-state-map .ndps-trend-controls [hidden] { display:none !important; }
+#ndps-state-map .ndps-chart { margin-bottom:8px; }
+#ndps-state-map .ndps-chart h3 { font-size:.95em; }
+#ndps-state-map .ndps-chart svg { width:100%; }
+#ndps-state-map .ndps-trend-axis { font:11px system-ui; fill:var(--muted-foreground); }
+#ndps-state-map .ndps-trend-grid { stroke:var(--border); stroke-width:1; }
+#ndps-state-map .ndps-trend-bar { fill:var(--seizure); }
+#ndps-state-map .ndps-share-chart .ndps-trend-bar { fill:var(--viz-series-2, var(--green, var(--primary))); }
+#ndps-state-map .ndps-trend-note { margin-top:8px; color:var(--muted-foreground); }
+@media (min-width:860px) {
+  #ndps-state-map .ndps-sections { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
+  #ndps-state-map .ndps-trend-panel { padding:0 0 0 23px; border-top:0; border-left:1px solid var(--border); }
+}
 #ndps-state-map .ndps-layout { max-width:690px; margin-inline:auto; }
 #ndps-state-map .ndps-total { font-size:1.25em; font-weight:600; margin:10px 0 3px; }
 #ndps-state-map .ndps-main { min-width:0; }
@@ -2220,19 +2268,19 @@ const svg = root.querySelector(&quot;.ndps-map&quot;);
 const areas = root.querySelector(&quot;.ndps-areas&quot;);
 const legend = root.querySelector(&quot;.ndps-legend&quot;);
 const total = root.querySelector(&quot;.ndps-total&quot;);
-const thead = root.querySelector(&quot;thead&quot;);
-const tbody = root.querySelector(&quot;tbody&quot;);
+const thead = root.querySelector(&quot;.ndps-breakdown thead&quot;);
+const tbody = root.querySelector(&quot;.ndps-breakdown tbody&quot;);
 const unitsOfMeasure = [&quot;kg&quot;, &quot;L&quot;, &quot;units&quot;];
 const countLabels = {
   &quot;Cannabis Plants&quot;: [&quot;plant&quot;, &quot;plants&quot;], &quot;Poppy Plants&quot;: [&quot;plant&quot;, &quot;plants&quot;],
   &quot;Injection Vials&quot;: [&quot;vial&quot;, &quot;vials&quot;], &quot;Pills/Capsules&quot;: [&quot;pill/capsule&quot;, &quot;pills/capsules&quot;]
 };
-function unitName(index, quantity) {
+function unitName(index, quantity, selectedDrug = drug.value) {
   if (index !== 2) return unitsOfMeasure[index];
-  return (countLabels[drug.value] ?? [&quot;counted unit&quot;, &quot;counted units&quot;])[quantity === 1 ? 0 : 1];
+  return (countLabels[selectedDrug] ?? [&quot;counted unit&quot;, &quot;counted units&quot;])[quantity === 1 ? 0 : 1];
 }
-function withUnit(quantity, index) {
-  return `${fmt.format(quantity)} ${unitName(index, quantity)}`;
+function withUnit(quantity, index, selectedDrug = drug.value) {
+  return `${fmt.format(quantity)} ${unitName(index, quantity, selectedDrug)}`;
 }
 const unitHeadings = [&quot;Kilograms&quot;, &quot;Litres&quot;, &quot;Count&quot;];
 const shades = [22, 39, 56, 73, 93];
@@ -2392,17 +2440,27 @@ function renderTable(geo, units, figures) {
     return row;
   }));
 }
+function nationalTotals(figures) {
+  const rows = Object.values(figures);
+  return unitsOfMeasure.map((_, i) =&gt; {
+    const observed = rows.map(row =&gt; row[i]).filter(v =&gt; v !== null);
+    return observed.length ? observed.reduce((sum,v)=&gt;sum+v,0) : null;
+  });
+}
+const percentageShare = (quantity, national) =&gt; quantity === null || !(national &gt; 0) ? null : 100*quantity/national;
+const shareFormat = new Intl.NumberFormat(&quot;en-IN&quot;, {maximumFractionDigits:2});
+function formatShare(ratio) {
+  return ratio === null ? &quot;—&quot; : ratio &gt; 0 &amp;&amp; ratio &lt; 0.01 ? &quot;&lt;0.01%&quot; : `${shareFormat.format(ratio)}%`;
+}
 function saveSelection() {
-  window.openai?.setWidgetState?.({ modelContent:{ year:year.value, drug:drug.value } })?.catch(() =&gt; {});
+  window.openai?.setWidgetState?.({modelContent:{
+    year:year.value,drug:drug.value,trendState:trendState.value,trendDrug:trendDrug.value,trendUnit:trendUnit.value
+  }})?.catch(() =&gt; {});
 }
 function render() {
   const geo = data.geometry[Number(year.value) &lt; 2020 ? &quot;2014&quot; : &quot;2020&quot;];
   const figures = data.values[year.value]?.[drug.value] ?? {};
-  const values = Object.values(figures);
-  const totals = unitsOfMeasure.map((_, i) =&gt; {
-    const observed = values.map(row =&gt; row[i]).filter(v =&gt; v !== null);
-    return observed.length ? observed.reduce((sum, v) =&gt; sum + v, 0) : null;
-  });
+  const totals = nationalTotals(figures);
   const nonzeroUnits = totals.flatMap((value, i) =&gt; value &gt; 0 ? [i] : []);
   const primaryUnit = nonzeroUnits[0] ?? 0;
   const units = nonzeroUnits.length ? nonzeroUnits : [primaryUnit];
@@ -2410,13 +2468,11 @@ function render() {
   total.textContent = `All India, ${year.value} · ${display.join(&quot; · &quot;) || &quot;No data&quot;}`;
   const amount = key =&gt; figures[key]?.[primaryUnit] ?? null;
   const denominator = totals[primaryUnit];
-  const share = val =&gt; val === null || !(denominator &gt; 0) ? null : 100 * val / denominator;
-  const shareFormat = new Intl.NumberFormat(&quot;en-IN&quot;, {maximumFractionDigits:2});
+  const share = val =&gt; percentageShare(val,denominator);
   const info = new Map(geo.map(([key, name, , , anchor]) =&gt; {
     const value = amount(key);
     const ratio = share(value);
-    const text = value === null ? &quot;No data&quot; : ratio === null ? &quot;—&quot; :
-      ratio &gt; 0 &amp;&amp; ratio &lt; 0.01 ? &quot;&lt;0.01%&quot; : `${shareFormat.format(ratio)}%`;
+    const text = value === null ? &quot;No data&quot; : formatShare(ratio);
     const quantities = units.map(i =&gt; figures[key]?.[i] == null ? null : withUnit(figures[key][i], i))
       .filter(Boolean);
     const tooltip = `${name} · ${quantities.join(&quot; · &quot;) || &quot;No data&quot;}`;
@@ -2441,12 +2497,122 @@ function render() {
   renderTable(geo, units, figures);
   sizeMap();
 }
+const [trendState, trendDrug, trendUnit] = [&quot;trend-state&quot;,&quot;trend-drug&quot;,&quot;trend-unit&quot;].map(pick);
+const trendPanel = root.querySelector(&quot;.ndps-trend-panel&quot;);
+const trendBody = trendPanel.querySelector(&quot;tbody&quot;);
+const quantityChart = trendPanel.querySelector(&quot;.ndps-quantity-chart&quot;);
+const shareChart = trendPanel.querySelector(&quot;.ndps-share-chart&quot;);
+const allGeographies = new Map([...data.geometry[&quot;2014&quot;], ...data.geometry[&quot;2020&quot;]].map(([key,name])=&gt;[key,name]));
+const geographyOptions = [...allGeographies].sort((a,b)=&gt;a[1].localeCompare(b[1]));
+const shortNumber = new Intl.NumberFormat(&quot;en&quot;, {notation:&quot;compact&quot;,maximumFractionDigits:1});
+setOptions(trendState, geographyOptions);
+setOptions(trendDrug, data.drugs.map(d =&gt; [d,d]));
+trendState.value = &quot;Odisha&quot;;
+trendDrug.value = &quot;Ganja&quot;;
+
+function availableTrendUnits() {
+  const totals = data.years.map(y =&gt; nationalTotals(data.values[y]?.[trendDrug.value] ?? {}));
+  const available = unitsOfMeasure.flatMap((_,i) =&gt; totals.some(row=&gt;row[i]&gt;0) ? [i] : []);
+  return available.length ? available : [0];
+}
+function updateTrendUnits(preferred = trendUnit.value) {
+  const options = availableTrendUnits();
+  setOptions(trendUnit,options.map(i=&gt;[
+    String(i), i === 2 ? unitName(i,undefined,trendDrug.value) : unitHeadings[i]
+  ]));
+  if (options.includes(Number(preferred)) &amp;&amp; preferred !== &quot;&quot;) trendUnit.value = preferred;
+  trendPanel.querySelector(&quot;[data-trend-unit-label]&quot;).hidden = options.length &lt; 2;
+}
+function drawTrend(host, series, valueOf, formatAxis, formatTip) {
+  const width = host.clientWidth;
+  if (width &lt; 130) return;
+  const height = 100;
+  const left = 38, right = 5, top = 7, bottom = 23;
+  const h = height-top-bottom;
+  const w = (width-left-right)/series.length;
+  const observed = series.map(valueOf).filter(v=&gt;v!==null);
+  const max = Math.max(0,...observed);
+  host.setAttribute(&quot;viewBox&quot;,`0 0 ${width} ${height}`);
+  host.style.height = `${height}px`;
+  host.replaceChildren();
+  const baseline = top+h;
+  for (const y of max ? [top,baseline] : [baseline]) {
+    host.append(svgElement(&quot;line&quot;,{x1:left,x2:width-right,y1:y,y2:y,class:&quot;ndps-trend-grid&quot;}));
+    host.append(svgElement(&quot;text&quot;,{x:left-5,y:y+4,&quot;text-anchor&quot;:&quot;end&quot;,class:&quot;ndps-trend-axis&quot;},
+      y===baseline ? formatAxis(0) : formatAxis(max)));
+  }
+  if (!observed.length) {
+    host.append(svgElement(&quot;text&quot;,{x:left+(width-left-right)/2,y:top+h/2,&quot;text-anchor&quot;:&quot;middle&quot;,class:&quot;ndps-trend-axis&quot;},&quot;No data for this selection&quot;));
+  }
+  for (const [index,point] of series.entries()) {
+    const center = left+w*(index+0.5);
+    const v = valueOf(point);
+    host.append(svgElement(&quot;text&quot;,{x:center,y:height-5,&quot;text-anchor&quot;:&quot;middle&quot;,class:&quot;ndps-trend-axis&quot;},point.year.slice(2)));
+    if (v === null) continue;
+    const barWidth = Math.max(3,Math.min(21,w*0.55));
+    const barHeight = Math.max(1,max&gt;0 ? h*v/max : 1);
+    host.append(svgElement(&quot;rect&quot;,{
+      x:center-barWidth/2, y:baseline-barHeight, width:barWidth,height:barHeight,
+      class:&quot;ndps-trend-bar&quot;,&quot;data-seizure-tip&quot;:`${point.year} · ${formatTip(v)}`
+    }));
+  }
+}
+let trendData = [];
+function drawTrendCharts() {
+  const unit = Number(trendUnit.value);
+  drawTrend(quantityChart,trendData,row=&gt;row.quantity,v=&gt;shortNumber.format(v),v=&gt;withUnit(v,unit,trendDrug.value));
+  drawTrend(shareChart,trendData,row=&gt;row.share,v=&gt;`${shortNumber.format(v)}%`,formatShare);
+}
+function renderTrend() {
+  const unit = Number(trendUnit.value);
+  const state = trendState.value;
+  const chosen = trendDrug.value;
+  const measureName = unitName(unit,undefined,chosen);
+  trendPanel.querySelector(&quot;.ndps-quantity-heading&quot;).textContent = `Quantity seized (${measureName})`;
+  trendPanel.querySelector(&quot;.ndps-quantity-column&quot;).textContent = `Quantity (${measureName})`;
+  trendData = data.years.map(yearKey =&gt; {
+    const rows = data.values[yearKey]?.[chosen] ?? {};
+    const quantity = rows[state]?.[unit] ?? null;
+    return {year:yearKey,quantity,share:percentageShare(quantity,nationalTotals(rows)[unit])};
+  });
+  const notes = [];
+  if (state === &quot;Jammu &amp; Kashmir&quot;) notes.push(&quot;NCRB reports Ladakh separately from 2020.&quot;);
+  if (state === &quot;West Bengal&quot;) notes.push(&quot;NCRB carried forward West Bengal’s 2018 figures into 2019.&quot;);
+  if (state === &quot;Ladakh&quot;) notes.push(&quot;Ladakh appears separately from 2020. Its 2020 quantities were unavailable.&quot;);
+  if (trendData.some(row=&gt;row.quantity===null)) notes.push(&quot;A dash indicates an unavailable figure.&quot;);
+  if (trendData.some(row=&gt;row.quantity!==null &amp;&amp; row.share===null)) notes.push(&quot;Share is unavailable when the all-India total is zero.&quot;);
+  trendPanel.querySelector(&quot;.ndps-trend-note&quot;).textContent=notes.join(&quot; &quot;);
+  trendBody.replaceChildren(...trendData.map(row=&gt;{
+    const tr=document.createElement(&quot;tr&quot;);
+    const th=document.createElement(&quot;th&quot;);
+    th.scope=&quot;row&quot;;
+    th.textContent=row.year;
+    tr.append(th);
+    for (const value of [row.quantity===null ? &quot;—&quot; : fmt.format(row.quantity),formatShare(row.share)]) {
+      const td=document.createElement(&quot;td&quot;);
+      td.className=&quot;text-end&quot;;
+      td.textContent=value;
+      tr.append(td);
+    }
+    return tr;
+  }));
+  drawTrendCharts();
+}
+new ResizeObserver(drawTrendCharts).observe(trendPanel);
+updateTrendUnits();
+
 function restore(saved) {
   const picks = saved?.modelContent ?? {};
   if (data.years.includes(picks.year)) year.value = picks.year;
   if (data.drugs.includes(picks.drug)) drug.value = picks.drug;
+  if (allGeographies.has(picks.trendState)) trendState.value = picks.trendState;
+  if (data.drugs.includes(picks.trendDrug)) trendDrug.value = picks.trendDrug;
+  updateTrendUnits(picks.trendUnit ?? trendUnit.value);
   render();
+  renderTrend();
 }
+trendDrug.addEventListener(&quot;change&quot;, () =&gt; { updateTrendUnits(&quot;&quot;); renderTrend(); saveSelection(); });
+for (const control of [trendState,trendUnit]) control.addEventListener(&quot;change&quot;, () =&gt; { renderTrend(); saveSelection(); });
 for (const control of [year, drug]) control.addEventListener(&quot;change&quot;, () =&gt; { render(); saveSelection(); });
 window.addEventListener(&quot;openai:set_globals&quot;, ({detail}) =&gt; restore(detail?.globals?.widgetState));
 restore(window.openai?.widgetState);
